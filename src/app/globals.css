@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-display), "Archivo Black", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.font-display {
+  font-family: var(--font-display), "Archivo Black", system-ui, sans-serif;
+}
+
+.retro-shadow {
+  box-shadow: 5px 5px 0px #1f1a17;
+}
+
+.retro-shadow-sm {
+  box-shadow: 3px 3px 0px #1f1a17;
+}
+
+.dark .retro-shadow {
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.dark .retro-shadow-sm {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.echo-text {
+  text-shadow:
+    -3px 3px 0 #ffffff,
+    -6px 6px 0 #1f1a17;
 }
