@@ -32,51 +32,54 @@ import FaqAccordion from "./FaqAccordion";
 // Data Portofolio (ganti demoUrl dengan link asli proyek kamu)
 const PORTFOLIO_ITEMS = [
   {
-    id: "dashboard-kpi",
-    tabLabel: "Dashboard Looker Studio",
-    title: "Visualisasi KPI & Penjualan",
-    desc: "Monitoring omzet, performa tim, dan analisis bulanan real-time.",
-    demoUrl: "https://lookerstudio.google.com",
+    id: "undip-bi",
+    tabLabel: "Python • Pandas • Looker Studio",
+    title: "UNDIP Academic Assessment BI",
+    desc: "Pipeline ETL otomatis mengolah 507 CSV LMS (24.291 data TOEFL, 12 fakultas) jadi dashboard 2 halaman; waktu rekap turun dari 2–3 hari ke <2 menit.",
+    demoUrl:
+      "https://datastudio.google.com/reporting/c6db0e63-9c56-4ed8-89ce-be4f234d4d51",
     bg: "#1F1A17",
     fg: "#FAF8F3",
   },
   {
-    id: "portal-web",
-    tabLabel: "Portal Web Next.js",
-    title: "Website Layanan & Sistem Admin",
-    desc: "Landing page cepat dengan dark/light mode & integrasi WhatsApp.",
-    demoUrl: "https://nextjs.org",
-    bg: "#0F5C3E",
+    id: "portal-rt02",
+    tabLabel: "Next.js • PostgreSQL • Sheets",
+    title: "Portal Warga RT 02 / RW 05",
+    desc: "Sistem informasi & administrasi Bojongsalaman, Semarang: kas/jimpitan sinkron Google Sheets, CRUD warga, ekspor Excel/CSV, & galeri kegiatan.",
+    demoUrl: "https://portal-warga-rt02-five.vercel.app/",
+    bg: "#02614a",
     fg: "#FAF8F3",
+  },
+  {
+    id: "jerinaja-web",
+    tabLabel: "Next.js • Tailwind • GSAP",
+    title: "JerinAja — Akademik, Data & Web",
+    desc: "Landing page responsif dengan animasi GSAP ScrollTrigger, katalog layanan, paket reguler/ekspres, & brief otomatis ke WhatsApp.",
+    demoUrl: "https://jerinaja.vercel.app/",
+    bg: "#ffb951",
+    fg: "#0a1317",
   },
   {
     id: "skripsi-spss",
     tabLabel: "Olah Data SPSS & Excel",
     title: "Analisis Statistik Siap Sidang",
-    desc: "Uji normalitas, reliabilitas, regresi, & interpretasi bab 4.",
+    desc: "Pembersihan data, uji asumsi klasik, regresi/SEM, & interpretasi Bab 4 yang rapi dan mudah dipahami penguji.",
     demoUrl: "#konsultasi",
-    bg: "#FDBA4B",
-    fg: "#1F1A17",
+    bg: "#77c1e3",
+    fg: "#0a1317",
   },
   {
-    id: "presentasi-canva",
-    tabLabel: "Slide Deck Sidang & Pitch",
-    title: "Presentasi Interaktif",
-    desc: "Alur visual bersih agar mudah dipahami penguji maupun klien.",
-    demoUrl: "#konsultasi",
+    id: "presentasi-laporan",
+    tabLabel: "Laporan PKL & Slide Deck",
+    title: "Dokumen & Presentasi Rapi",
+    desc: "Format APA/IEEE, sitasi Mendeley/Zotero, serta slide sidang & deck ringkasan visual (tersedia juga preview Canva).",
+    demoUrl:
+      "https://www.canva.com/design/DAHdHxV0iYU/LfnTvKJgSY1Pt4Br6GYvSg/edit?utm_content=DAHdHxV0iYU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
     bg: "#FF9ECD",
-    fg: "#1F1A17",
-  },
-  {
-    id: "laporan-pkl",
-    tabLabel: "Laporan PKL & Makalah",
-    title: "Struktur Dokumen Rapi",
-    desc: "Format APA/IEEE, sitasi Mendeley/Zotero, & siap cetak.",
-    demoUrl: "#konsultasi",
-    bg: "#FFFFFF",
-    fg: "#1F1A17",
+    fg: "#0a1317",
   },
 ];
+
 
 export default function JerinMotionLanding() {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("Semua");
@@ -470,27 +473,72 @@ export default function JerinMotionLanding() {
 
           <div className="relative z-10 flex-1 grid grid-cols-2 lg:grid-cols-4 grid-rows-[1.6fr_1fr] lg:grid-rows-[1.62fr_1fr] gap-2.5 sm:gap-3.5 max-w-[1600px] mx-auto w-full">
             {/* Kartu Kiri UNGGULAN */}
+                        {/* Kartu Kiri UNGGULAN */}
             <a
               href="#layanan"
               className="hero-side-tile hidden lg:flex row-span-2 flex-col items-center justify-between rounded-[28px] border-2 border-[#0a1317] bg-white p-6 text-center text-[#0a1317] retro-shadow"
             >
-              <span className="self-start rounded-full border-2 border-[#0a1317] bg-[#ffb951] px-3 py-1 text-[11px] font-extrabold uppercase">
-                Unggulan
-              </span>
-              <div className="space-y-3">
-                <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-3xl border-2 border-[#0a1317] bg-[#77c1e3]">
-                  <BarChart3 className="w-12 h-12 text-[#0a1317]" />
-                </div>
-                <h2 className="font-display text-lg">SKRIPSI &amp; PKL</h2>
-                <p className="text-xs opacity-75">
-                  Pendampingan bab 1–5, laporan magang, &amp; olah data siap
-                  sidang.
-                </p>
+              {/* Baris Atas */}
+              <div className="w-full flex items-center justify-between gap-2">
+                <span className="rounded-full border-2 border-[#0a1317] bg-[#ffb951] px-3 py-1 text-[11px] font-extrabold uppercase">
+                  Unggulan
+                </span>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-60">
+                  S1 • S2 • PKL
+                </span>
               </div>
-              <div className="font-display text-xl text-[#02614a]">
-                Mulai 150K
+
+              {/* Konten Tengah */}
+              <div className="space-y-4 w-full">
+                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-[#0a1317] bg-[#77c1e3] shadow-[3px_3px_0_#0a1317]">
+                  <BarChart3 className="w-11 h-11 text-[#0a1317]" />
+                </div>
+
+                <div>
+                  <h2 className="font-display text-xl">SKRIPSI &amp; PKL</h2>
+                  <p className="text-xs opacity-75 mt-1.5 leading-relaxed">
+                    Pendampingan bab 1–5, laporan magang, &amp; olah data siap
+                    sidang.
+                  </p>
+                </div>
+
+                                {/* Poin Ringkas (selaras gaya neo-brutalist JerinAja) */}
+                <div className="flex flex-wrap justify-center gap-2 pt-2">
+                  {[
+                    { label: "Bab 1–5", bg: "#ffb951", text: "#0a1317" },
+                    { label: "Olah Data SPSS", bg: "#77c1e3", text: "#0a1317" },
+                    { label: "Mendeley", bg: "#FF9ECD", text: "#0a1317" },
+                    { label: "Free Revisi", bg: "#02614a", text: "#FAF8F3" },
+                  ].map((item) => (
+                    <span
+                      key={item.label}
+                      style={{ backgroundColor: item.bg, color: item.text }}
+                      className="inline-flex items-center gap-1 rounded-full border-2 border-[#0a1317] px-3 py-1 text-[10px] font-extrabold uppercase tracking-tight shadow-[2px_2px_0_#0a1317]"
+                    >
+                      <Check className="w-3 h-3 shrink-0" />
+                      {item.label}
+                    </span>
+                  ))}
+                </div>
+
+              </div>
+
+              {/* Baris Bawah */}
+              <div className="w-full pt-4 border-t-2 border-dashed border-[#0a1317]/15 flex items-center justify-between">
+                <div className="text-left">
+                  <div className="text-[10px] font-bold uppercase opacity-60">
+                    Biaya
+                  </div>
+                  <div className="font-display text-lg text-[#02614a] leading-none">
+                    Mulai 150K
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#0a1317] bg-[#0a1317] px-3 py-1.5 text-[10px] font-extrabold text-[#ffb951]">
+                  Detail <ArrowUpRight className="w-3 h-3" />
+                </span>
               </div>
             </a>
+
 
             {/* Kartu Kuning Utama */}
             <div className="hero-main-tile col-span-2 lg:col-span-3 relative rounded-[28px] border-2 border-[#0a1317] bg-[#ffb951] p-5 sm:p-8 flex flex-col justify-between overflow-visible text-[#0a1317] retro-shadow">

@@ -96,7 +96,7 @@ export default function BriefForm({
             type="tel"
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
-            placeholder="0812xxxxxxxx"
+            placeholder="0895428839913"
             className="w-full rounded-xl border-2 border-[#1F1A17] bg-white px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FDBA4B]"
           />
         </div>

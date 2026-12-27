@@ -28,12 +28,18 @@ export const metadata: Metadata = {
     "dashboard Looker Studio",
     "pembuatan website Next.js",
   ],
+  icons: {
+    icon: "/logojerin.jpeg",
+    shortcut: "/logojerin.jpeg",
+    apple: "/logojerin.jpeg",
+  },
   openGraph: {
     title: "JerinAja — Beres Hari Ini!",
     description:
       "Pendampingan akademik, olah data statistik, dan pembuatan website modern — dikerjakan terstruktur tanpa drama.",
     type: "website",
     locale: "id_ID",
+    images: ["/logojerin.jpeg"],
   },
 };
 

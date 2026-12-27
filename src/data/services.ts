@@ -48,7 +48,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const WHATSAPP_NUMBER = "6281234567890"; // Ganti dengan nomor WA kamu (format 62...)
+export const WHATSAPP_NUMBER = "62895428839913"; // Ganti dengan nomor WA kamu (format 62...)
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   "Semua",
@@ -65,7 +65,7 @@ export const SERVICES: ServiceItem[] = [
     badge: "Paling Dicari",
     priceStart: "Mulai 150K",
     summary:
-      "Pendampingan penyusunan, revisi bab, konsultasi alur/metode, hingga olah data & interpretasi hasil.",
+      "Pendampingan Bab 1–5, revisi dosen, konsultasi alur/metode, hingga olah data & interpretasi hasil. S1 mulai Rp150K/bab (Full Rp1,5jt) · S2/Tesis mulai Rp400K/bab (Full Rp3,8jt).",
     deliverables: [
       "Struktur & kerangka Bab 1–5",
       "Perapian sitasi (Mendeley / Zotero)",
@@ -80,11 +80,11 @@ export const SERVICES: ServiceItem[] = [
     badge: "Respons Cepat",
     priceStart: "Mulai 50K",
     summary:
-      "Penyusunan laporan magang/PKL, makalah, literature review, dan tugas terstruktur siap kumpul.",
+      "Penyusunan laporan magang/PKL (mulai Rp120K), makalah/essay/review jurnal (mulai Rp50K–65K), dan perapian dokumen Word siap kumpul.",
     deliverables: [
-      "Format sesuai pedoman kampus",
-      "Makalah & kajian pustaka rapi",
-      "Revisi minor sampai tuntas",
+      "Format APA / IEEE & daftar isi otomatis",
+      "Rapikan file Word & PDF siap cetak",
+      "Revisi minor 2x sampai tuntas",
     ],
     accentColor: "#7CC4FA",
   },
@@ -95,11 +95,11 @@ export const SERVICES: ServiceItem[] = [
     badge: "Publikasi",
     priceStart: "Mulai 100K",
     summary:
-      "Penyusunan proposal penelitian/bisnis serta penulisan dan perapian artikel ilmiah maupun populer.",
+      "Penyusunan proposal penelitian (Sempro), review jurnal nasional/internasional, literature review, dan artikel ilmiah siap submit.",
     deliverables: [
-      "Template jurnal nasional/kampus",
-      "Parafrase & perapian bahasa akademik",
-      "Daftar pustaka terstandar APA/IEEE",
+      "Referensi jurnal terbaru (Sinta / Scopus)",
+      "Parafrase & cek kemiripan rapi",
+      "Daftar pustaka terstandar APA/IEEE (Mendeley)",
     ],
     accentColor: "#FF9ECD",
   },
@@ -108,13 +108,13 @@ export const SERVICES: ServiceItem[] = [
     title: "Presentasi Canva",
     category: "Akademik & Riset",
     badge: "Visual Tajam",
-    priceStart: "Mulai 60K",
+    priceStart: "Mulai 50K",
     summary:
-      "Desain slide deck sidang skripsi, presentasi tugas, atau pitch deck bisnis yang bersih dan persuasif.",
+      "Desain slide deck sidang skripsi/tesis, sempro, presentasi tugas, atau pitch deck bisnis yang bersih dan persuasif (10–15 slide custom).",
     deliverables: [
       "Link editable Canva + ekspor PDF",
       "Visualisasi poin & grafik rapi",
-      "Alur slide siap dipresentasikan",
+      "Poin bicara singkat (speaker notes)",
     ],
     accentColor: "#FDBA4B",
   },
@@ -125,11 +125,11 @@ export const SERVICES: ServiceItem[] = [
     badge: "Excel / Python / SQL",
     priceStart: "Mulai 75K",
     summary:
-      "Merapikan data mentah dari CSV, Excel, Python (Pandas), atau SQL agar bersih dan siap dianalisis.",
+      "Merapikan data mentah kuesioner, CSV, atau Excel yang berantakan agar bersih, terstruktur, dan siap diolah ke SPSS maupun dashboard BI.",
     deliverables: [
-      "Deduplikasi & handling missing value",
-      "Standarisasi format & struktur tabel",
-      "File output siap olah statistik / BI",
+      "Hapus duplikat, missing value & outlier",
+      "Reverse coding item negatif & total skor",
+      "File Excel (.xlsx) rapi siap olah",
     ],
     accentColor: "#7CC4FA",
   },
@@ -140,11 +140,11 @@ export const SERVICES: ServiceItem[] = [
     badge: "IBM SPSS",
     priceStart: "Mulai 120K",
     summary:
-      "Uji deskriptif, normalitas, homogenitas, T-test, N-Gain, hingga regresi menggunakan IBM SPSS.",
+      "Uji satuan SPSS (mulai Rp25K–60K/uji: Validitas, Reliabilitas, Asumsi Klasik, Korelasi, Regresi, t/F/R², Non-Parametrik) atau paket lengkap + narasi Bab 4 (S1 Rp350K / S2 Rp750K).",
     deliverables: [
-      "File output SPSS (.spv / .xlsx)",
-      "Interpretasi hasil dalam narasi rapi",
-      "Tabel siap tempel ke Bab IV",
+      "File Input (.sav) & Output SPSS (.spv)",
+      "Tabel rekap rapi standar penulisan ilmiah",
+      "Interpretasi Bab 4 & tanya-jawab sampai paham",
     ],
     accentColor: "#FF7A2F",
   },
@@ -155,10 +155,10 @@ export const SERVICES: ServiceItem[] = [
     badge: "Looker / Excel",
     priceStart: "Mulai 150K",
     summary:
-      "Pembuatan dashboard interaktif di Looker Studio atau Excel untuk memantau KPI dan laporan rutin.",
+      "Pembuatan dashboard interaktif di Looker Studio atau Excel untuk memantau KPI penjualan, absensi, dan laporan evaluasi rutin.",
     deliverables: [
-      "Filter dinamis & visualisasi KPI",
-      "Koneksi data mudah diperbarui",
+      "Filter dinamis & visualisasi KPI utama",
+      "Koneksi otomatis ke Google Sheets",
       "Panduan singkat penggunaan dashboard",
     ],
     accentColor: "#0F5C3E",
@@ -170,11 +170,11 @@ export const SERVICES: ServiceItem[] = [
     badge: "Full-Stack",
     priceStart: "Mulai 350K",
     summary:
-      "Company profile, landing page, hingga sistem informasi sederhana menggunakan Next.js, PHP/Laravel, & MySQL.",
+      "Landing page & portofolio Next.js (mulai Rp350K–450K) hingga sistem web admin custom dengan database (mulai Rp1,2jt) yang responsif dan siap online.",
     deliverables: [
-      "Desain responsif mobile & desktop",
-      "Integrasi database MySQL / API",
-      "Panduan deploy & serah terima source code",
+      "Desain responsif mobile & desktop (Dark/Light)",
+      "Integrasi WhatsApp / Database MySQL / API",
+      "Deploy Vercel & serah terima source code",
     ],
     accentColor: "#FF9ECD",
   },
@@ -185,7 +185,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     number: "01",
     title: "Kirim Brief & Deadline",
     description:
-      "Ceritakan kebutuhan laporan PKL, makalah, konsultasi skripsi, olah data, atau proyek web beserta target waktu Anda.",
+      "Ceritakan kebutuhan laporan PKL, makalah, konsultasi skripsi/tesis, olah data, atau proyek web beserta target waktu Anda.",
     color: "#FDBA4B",
   },
   {
@@ -213,45 +213,45 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
 
 export const PACKAGES: PricingPackage[] = [
   {
-    id: "paket-kilat",
-    name: "Paket Tugas / Kilat",
-    tagline: "Cocok untuk laporan PKL, makalah, dan tugas kuliah harian.",
-    regularPrice: "Rp 50K",
-    expressPrice: "Rp 85K",
+    id: "paket-sempro",
+    name: "Paket Sempro (Bab 1–3)",
+    tagline: "Pendampingan lengkap proposal penelitian sampai siap seminar.",
+    regularPrice: "Rp 450K",
+    expressPrice: "Rp 650K",
     bgColor: "#FAF8F3",
     features: [
-      "Makalah, tugas terstruktur, atau laporan PKL",
-      "Perapian format & sitasi rapi",
+      "Penyusunan / pendampingan Bab 1–3 (S1)",
+      "Referensi jurnal terbaru & sitasi Mendeley",
+      "Bonus slide deck presentasi Sempro (Canva)",
       "Free 2x revisi minor",
-      "Estimasi 1–3 hari kerja",
     ],
   },
   {
-    id: "paket-skripsi",
-    name: "Paket Pejuang Skripsi",
-    tagline: "Pendampingan menyeluruh dari Bab 1–5 sampai siap sidang.",
-    regularPrice: "Rp 290K",
-    expressPrice: "Rp 420K",
+    id: "paket-olah-data",
+    name: "Olah Data + Bab 4 & 5",
+    tagline: "Paling pas untuk pejuang skripsi yang mau hasil SPSS & narasi beres.",
+    regularPrice: "Rp 550K",
+    expressPrice: "Rp 790K",
     popular: true,
     bgColor: "#FDBA4B",
     features: [
-      "Konsultasi alur, metode & revisi bab",
-      "Olah data SPSS + interpretasi hasil",
-      "Bonus slide deck presentasi Canva",
-      "Prioritas komunikasi & revisi terarah",
+      "Data cleaning + olah data SPSS lengkap",
+      "Tabel rekap ilmiah & narasi Bab 4 + Bab 5",
+      "Bonus slide presentasi Sidang Akhir",
+      "Konsultasi hasil uji sampai paham & 3x revisi",
     ],
   },
   {
     id: "paket-custom",
-    name: "Paket Custom Data / Web",
-    tagline: "Untuk dashboard interaktif, data cleaning, atau pembuatan website.",
-    regularPrice: "Rp 350K",
-    expressPrice: "Rp 550K",
+    name: "Paket Web & Dashboard",
+    tagline: "Untuk landing page modern, sistem admin, atau dashboard BI.",
+    regularPrice: "Rp 450K",
+    expressPrice: "Rp 690K",
     bgColor: "#7CC4FA",
     features: [
-      "Next.js / Laravel / MySQL atau Looker Studio",
-      "Pembersihan & transformasi dataset",
-      "Source code rapi & dokumentasi singkat",
+      "Next.js / Laravel atau Looker Studio",
+      "Pembersihan & integrasi data Google Sheets",
+      "Source code rapi & deploy online (Vercel)",
       "Sesi serah terima & panduan pakai",
     ],
   },
@@ -290,26 +290,32 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const FAQS: FaqItem[] = [
   {
     id: "f1",
-    question: "Apakah menerima laporan PKL, makalah, tugas kuliah, dan konsultasi skripsi?",
+    question: "Apakah menerima laporan PKL, makalah, skripsi S1, hingga tesis S2?",
     answer:
-      "Ya, kami melayani pendampingan laporan PKL/magang, makalah, literature review, tugas harian, proposal & artikel, hingga konsultasi skripsi dari penentuan alur sampai olah data SPSS.",
+      "Ya, kami melayani pendampingan laporan PKL/magang, makalah, literature review, proposal & artikel, skripsi S1, hingga tesis S2 serta olah data SPSS (satuan maupun paket lengkap + Bab 4).",
   },
   {
     id: "f2",
+    question: "Bagaimana sistem pembayarannya?",
+    answer:
+      "Pembayaran menggunakan DP 50% setelah scope & estimasi biaya disepakati, lalu pelunasan 50% setelah hasil akhir dicek sebelum seluruh file final dikirim.",
+  },
+  {
+    id: "f3",
     question: "Bagaimana batas revisi yang diberikan?",
     answer:
       "Setiap layanan sudah termasuk revisi minor agar hasil sesuai brief awal atau catatan pembimbing (maksimal 2–3 kali revisi sesuai paket). Perubahan ruang lingkup besar akan didiskusikan terlebih dahulu.",
   },
   {
-    id: "f3",
+    id: "f4",
     question: "Apakah kerahasiaan data dan dokumen saya aman?",
     answer:
       "Pasti aman. Seluruh file, dataset mentah, dan identitas klien dijaga kerahasiaannya serta tidak dibagikan ke pihak lain maupun dipublikasikan tanpa izin Anda.",
   },
   {
-    id: "f4",
+    id: "f5",
     question: "Berapa lama estimasi waktu pengerjaan?",
     answer:
-      "Tergantung tingkat kerumitan: tugas/makalah umumnya 1–3 hari kerja, olah data statistik 2–4 hari, sedangkan dashboard dan pembuatan website berkisar 5–14 hari kerja. Tersedia opsi prioritas ekspres jika deadline mendesak.",
+      "Tergantung tingkat kerumitan: tugas/makalah umumnya 1–3 hari kerja, olah data statistik 2–4 hari, sedangkan dashboard dan pembuatan website berkisar 5–14 hari kerja. Tersedia opsi Prioritas Ekspres (+30%–50%) jika deadline mendesak.",
   },
 ];

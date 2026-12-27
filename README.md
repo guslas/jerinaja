@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JerinAja Studio
 
-## Getting Started
+Landing page responsif untuk layanan pendampingan akademik, analisis data statistik (SPSS & Excel), dashboard Looker Studio, dan pengembangan website modern. Dibangun dengan gaya visual editorial hangat serta animasi *scroll-triggered* menggunakan **Next.js**, **Tailwind CSS**, dan **GSAP ScrollTrigger**.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Bento Hero dengan Transisi Flood**: Layout bento asimetris di bagian atas yang otomatis membesar (*flood*) menjadi layar penuh saat di-scroll, lengkap dengan pergerakan stiker dan kartu samping.
+- **Katalog Layanan Interaktif**: Accordion layanan dengan filter kategori (`Semua`, `Akademik & Riset`, `Data & Statistik`, `Web & Digital`) yang responsif untuk kursor desktop maupun sentuhan layar HP/tablet.
+- **Alur Kerja "Dari Brief ke Beres"**: Timeline vertikal 4 langkah dengan garis putus-putus dan indikator bulat yang terisi mengikuti posisi scroll.
+- **Portofolio Scatter-to-Grid**: Kartu proyek yang merapat rapi ke dalam grid saat di-scroll, dilengkapi tombol **Live Demo**.
+- **Paket Bundling & Toggle Estimasi**: Pilihan paket harga dengan *fan-in animation* serta tombol switch antara harga **Reguler** dan **Prioritas Ekspres**.
+- **Testimoni Stacked Deck & FAQ**: Kartu testimoni bertumpuk yang menempel (*sticky*) saat digulir serta bagian tanya jawab interaktif.
+- **WhatsApp Brief Builder**: Formulir konsultasi yang otomatis memformat kebutuhan klien menjadi pesan siap kirim ke WhatsApp.
+- **Dark / Light Mode**: Pengalih tema terang dan gelap yang halus di semua ukuran layar.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Teknologi yang Digunakan
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: [Next.js](https://nextjs.org/) (App Router) & React
+- **Bahasa**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animasi**: [GSAP](https://gsap.com/) (ScrollTrigger)
+- **Ikon**: [Lucide React](https://lucide.dev/)
+- **Deployment**: [Vercel](https://vercel.com/)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur Proyek
 
-## Learn More
+```text
+jerinaja/
+├── public/
+│   └── image/               # Aset gambar & screenshot preview
+├── src/
+│   ├── app/
+│   │   ├── api/brief/       # Endpoint API brief (jika digunakan)
+│   │   ├── globals.css      # Konfigurasi gaya global & Tailwind
+│   │   ├── layout.tsx       # Root layout & font
+│   │   └── page.tsx         # Halaman utama
+│   ├── components/
+│   │   ├── BriefForm.tsx            # Form brief ke WhatsApp
+│   │   ├── FaqAccordion.tsx         # Komponen FAQ
+│   │   └── JerinMotionLanding.tsx   # Komponen utama & animasi GSAP
+│   └── data/
+│       └── services.ts      # Data layanan, alur kerja, paket, & testimoni
+└── package.json
 
-To learn more about Next.js, take a look at the following resources:
+git clone [https://github.com/guslas/jerinaja.git](https://github.com/guslas/jerinaja.git)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
