@@ -1,184 +1,112 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { MessageCircle, CheckCircle2, AlertCircle, Send } from "lucide-react";
-import { SERVICES, WHATSAPP_NUMBER } from "@/data/services";
+import { useEffect, useState } from "react";
+import { Send } from "lucide-react";
 
-interface BriefFormProps {
-  selectedService: string;
-  onServiceChange: (val: string) => void;
-}
+type BriefFormProps = {
+  selectedService?: string;
+  onServiceChange?: (value: string) => void;
+};
 
 export default function BriefForm({
-  selectedService,
+  selectedService = "",
   onServiceChange,
 }: BriefFormProps) {
   const [name, setName] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
+  const [service, setService] = useState(selectedService);
   const [deadline, setDeadline] = useState("");
-  const [notes, setNotes] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [feedback, setFeedback] = useState("");
+  const [details, setDetails] = useState("");
 
-  const formattedMessage = [
-    `Halo JerinAja, saya ingin konsultasi:`,
-    `• Nama: ${name || "-"}`,
-    `• No. WA: ${whatsapp || "-"}`,
-    `• Layanan: ${selectedService || "-"}`,
-    `• Deadline: ${deadline || "-"}`,
-    `• Catatan: ${notes || "-"}`,
-  ].join("\n");
+  useEffect(() => {
+    if (selectedService) {
+      setService(selectedService);
+    }
+  }, [selectedService]);
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    formattedMessage
-  )}`;
+  const handleServiceChange = (val: string) => {
+    setService(val);
+    onServiceChange?.(val);
+  };
 
-  async function handleSubmit(e: FormEvent) {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !whatsapp.trim() || !selectedService || !deadline) {
-      setStatus("error");
-      setFeedback("Mohon lengkapi nama, nomor WhatsApp, layanan, dan deadline.");
-      return;
-    }
+    const phone = "6281234567890"; // Ganti dengan nomor WhatsApp JerinAja
+    const message = [
+      "Halo JerinAja! Saya ingin konsultasi:",
+      `• Nama: ${name || "-"}`,
+      `• Layanan: ${service || "-"}`,
+      `• Deadline: ${deadline || "-"}`,
+      `• Detail: ${details || "-"}`,
+    ].join("\n");
 
-    setStatus("submitting");
-    setFeedback("");
-
-    try {
-      const res = await fetch("/api/brief", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          whatsapp,
-          service: selectedService,
-          deadline,
-          notes,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setStatus("error");
-        setFeedback(data.error || "Gagal memproses brief.");
-        return;
-      }
-      setStatus("success");
-      setFeedback("Brief siap! Klik tombol WhatsApp di bawah untuk langsung terhubung.");
-    } catch {
-      setStatus("error");
-      setFeedback("Terjadi gangguan jaringan. Anda tetap bisa langsung klik WhatsApp.");
-    }
-  }
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-[#FAF8F3] border-2 border-[#1F1A17] rounded-3xl p-6 md:p-8 retro-shadow space-y-4"
-    >
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-            Nama Lengkap
-          </label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Contoh: Jennaira Maryam Zanera Arsla"
-            className="w-full rounded-xl border-2 border-[#1F1A17] bg-white px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FDBA4B]"
-          />
-        </div>
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-            Kontak WhatsApp
-          </label>
-          <input
-            type="tel"
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(e.target.value)}
-            placeholder="0895428839913"
-            className="w-full rounded-xl border-2 border-[#1F1A17] bg-white px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FDBA4B]"
-          />
-        </div>
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-            Jenis Layanan
-          </label>
-          <select
-            value={selectedService}
-            onChange={(e) => onServiceChange(e.target.value)}
-            className="w-full rounded-xl border-2 border-[#1F1A17] bg-white px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FDBA4B]"
-          >
-            {SERVICES.map((s) => (
-              <option key={s.id} value={s.title}>
-                {s.title}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-            Target Deadline
-          </label>
-          <input
-            type="date"
-            value={deadline}
-            onChange={(e) => setDeadline(e.target.value)}
-            className="w-full rounded-xl border-2 border-[#1F1A17] bg-white px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FDBA4B]"
-          />
-        </div>
-      </div>
-
+    <form onSubmit={handleSubmit} className="space-y-4 text-[#0a1317]">
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-          Catatan Singkat
+        <label className="block text-xs font-extrabold uppercase mb-1">
+          Nama Lengkap
         </label>
-        <textarea
-          rows={3}
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Ceritakan singkat topik, jumlah halaman/data, atau fitur yang diinginkan..."
-          className="w-full rounded-xl border-2 border-[#1F1A17] bg-white px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FDBA4B]"
+        <input
+          type="text"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Contoh: Raka Pratama"
+          className="w-full rounded-xl border-2 border-[#0a1317] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ffb951]"
         />
       </div>
 
-      {status === "success" && (
-        <div className="flex items-center gap-2 rounded-xl border-2 border-[#0F5C3E] bg-[#0F5C3E]/10 px-4 py-2.5 text-sm font-semibold text-[#0F5C3E]">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          {feedback}
-        </div>
-      )}
-
-      {status === "error" && (
-        <div className="flex items-center gap-2 rounded-xl border-2 border-[#FF7A2F] bg-[#FF7A2F]/15 px-4 py-2.5 text-sm font-semibold text-[#1F1A17]">
-          <AlertCircle className="w-4 h-4 shrink-0 text-[#FF7A2F]" />
-          {feedback}
-        </div>
-      )}
-
-      <div className="flex flex-col sm:flex-row gap-3 pt-1">
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#1F1A17] bg-[#1F1A17] px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60"
-        >
-          <Send className="w-4 h-4" />
-          {status === "submitting" ? "Memvalidasi..." : "Simpan & Cek Brief"}
-        </button>
-
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#1F1A17] bg-[#0F5C3E] px-6 py-3 text-sm font-bold text-[#FDBA4B] retro-shadow-sm transition-transform hover:-translate-y-0.5 active:translate-y-0"
-        >
-          <MessageCircle className="w-4 h-4" />
-          Kirim via WhatsApp
-        </a>
+      <div>
+        <label className="block text-xs font-extrabold uppercase mb-1">
+          Layanan yang Dibutuhkan
+        </label>
+        <input
+          type="text"
+          required
+          value={service}
+          onChange={(e) => handleServiceChange(e.target.value)}
+          placeholder="Contoh: Olah Data SPSS / Skripsi / Website"
+          className="w-full rounded-xl border-2 border-[#0a1317] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ffb951]"
+        />
       </div>
+
+      <div>
+        <label className="block text-xs font-extrabold uppercase mb-1">
+          Estimasi Deadline
+        </label>
+        <input
+          type="text"
+          value={deadline}
+          onChange={(e) => setDeadline(e.target.value)}
+          placeholder="Contoh: 5 hari lagi / Akhir bulan"
+          className="w-full rounded-xl border-2 border-[#0a1317] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ffb951]"
+        />
+      </div>
+
+      <div>
+        <label className="block text-xs font-extrabold uppercase mb-1">
+          Ringkasan Kebutuhan
+        </label>
+        <textarea
+          rows={3}
+          required
+          value={details}
+          onChange={(e) => setDetails(e.target.value)}
+          placeholder="Ceritakan singkat topik, jumlah bab/data, atau fitur yang diinginkan..."
+          className="w-full rounded-xl border-2 border-[#0a1317] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ffb951]"
+        />
+      </div>
+
+      <button
+        type="submit"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#0a1317] bg-[#02614a] px-5 py-3 text-sm font-extrabold text-[#ffb951] hover:bg-[#fe8e49] hover:text-[#0a1317] transition retro-shadow-sm"
+      >
+        <Send className="w-4 h-4" />
+        Kirim Brief ke WhatsApp
+      </button>
     </form>
   );
 }

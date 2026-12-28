@@ -93,9 +93,14 @@ export default function JerinMotionLanding() {
   const [selectedService, setSelectedService] = useState(SERVICES[0].title);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [year, setYear] = useState(2026);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -629,7 +634,7 @@ export default function JerinMotionLanding() {
                   <Sparkles className="w-3.5 h-3.5 text-[#fe8e49]" />
                   Akademik, Data &amp; Web
                 </span>
-                <h1 className="font-display text-[clamp(2rem,5.8vw,4.7rem)] leading-[0.94] text-white [text-shadow:4px_4px_0_#0a1317] break-words">
+                <h1 className="font-display text-[clamp(2rem,5.8vw,4.7rem)] leading-[0.94] text-white [text-shadow:4px_4px_0_#0a1317] wrap-break-word">
                   BERES
                   <br />
                   HARI INI!
@@ -986,7 +991,7 @@ export default function JerinMotionLanding() {
               backgroundColor: PORTFOLIO_ITEMS[0].bg,
               color: PORTFOLIO_ITEMS[0].fg,
             }}
-            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between retro-shadow"
+            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
           >
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
@@ -1017,7 +1022,7 @@ export default function JerinMotionLanding() {
               backgroundColor: PORTFOLIO_ITEMS[1].bg,
               color: PORTFOLIO_ITEMS[1].fg,
             }}
-            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between retro-shadow"
+            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
           >
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
@@ -1048,7 +1053,7 @@ export default function JerinMotionLanding() {
               backgroundColor: PORTFOLIO_ITEMS[2].bg,
               color: PORTFOLIO_ITEMS[2].fg,
             }}
-            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between retro-shadow"
+            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
           >
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
@@ -1079,7 +1084,7 @@ export default function JerinMotionLanding() {
               backgroundColor: PORTFOLIO_ITEMS[3].bg,
               color: PORTFOLIO_ITEMS[3].fg,
             }}
-            className="peek-card order-2 md:order-none rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between retro-shadow"
+            className="peek-card order-2 md:order-none rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
           >
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
@@ -1103,7 +1108,7 @@ export default function JerinMotionLanding() {
           </article>
 
           {/* Baris 2, Kolom 2: Kartu Judul Tengah */}
-          <div className="peek-center order-1 md:order-none rounded-3xl border-2 border-[#0a1317] bg-white p-6 sm:p-7 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between retro-shadow z-10">
+          <div className="peek-center order-1 md:order-none rounded-3xl border-2 border-[#0a1317] bg-white p-6 sm:p-7 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow z-10">
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border-2 border-[#0a1317] bg-[#ffb951] px-3 py-0.5 text-[10px] font-extrabold uppercase">
                 Portofolio &amp; Live Demo
@@ -1146,7 +1151,7 @@ export default function JerinMotionLanding() {
               backgroundColor: PORTFOLIO_ITEMS[4].bg,
               color: PORTFOLIO_ITEMS[4].fg,
             }}
-            className="peek-card order-3 md:order-none rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between retro-shadow"
+            className="peek-card order-3 md:order-none rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
           >
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
@@ -1390,7 +1395,7 @@ export default function JerinMotionLanding() {
             </a>
           </div>
           <p className="opacity-70">
-            © {new Date().getFullYear()} JerinAja · Akademik, Data &amp; Web.
+            © {year} JerinAja · Akademik, Data &amp; Web.
           </p>
         </div>
       </footer>
