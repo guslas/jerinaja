@@ -84,7 +84,7 @@ export default function BriefForm({
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Contoh: Raka Pratama"
+            placeholder="Contoh: Jennaira Maryam Zanera Arsla"
             className="w-full rounded-xl border-2 border-[#1F1A17] bg-white px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FDBA4B]"
           />
         </div>
