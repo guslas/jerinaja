@@ -17,6 +17,7 @@ import {
   Sun,
   Moon,
   ChevronDown,
+  Layers,
 } from "lucide-react";
 import {
   SERVICES,
@@ -93,6 +94,8 @@ export default function JerinMotionLanding() {
   const [selectedService, setSelectedService] = useState(SERVICES[0].title);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
+  const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
   const [year, setYear] = useState(2026);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -103,12 +106,20 @@ export default function JerinMotionLanding() {
   }, []);
 
   useEffect(() => {
+    if (isTestimonialPaused || TESTIMONIALS.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isTestimonialPaused]);
+
+  useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // Progress Bar paling atas
       if (progressBarRef.current) {
         gsap.to(progressBarRef.current, {
           scaleX: 1,
@@ -137,8 +148,15 @@ export default function JerinMotionLanding() {
         mm.add("(max-width: 767px)", () => {
           gsap.set(heroFlood, {
             opacity: 0,
-            clipPath: "inset(16% 5% 20% 5% round 28px)",
+            clipPath: "inset(14% 6% 26% 6% round 28px)",
           });
+          if (heroTitleWrap) {
+            gsap.set(heroTitleWrap, {
+              scale: 1.05,
+              y: 0,
+              transformOrigin: "left center",
+            });
+          }
 
           const tlMobile = gsap.timeline({
             defaults: { ease: "none" },
@@ -146,22 +164,59 @@ export default function JerinMotionLanding() {
               trigger: heroSec,
               start: "top top",
               end: "bottom bottom",
-              scrub: true,
+              scrub: 0.35,
               invalidateOnRefresh: true,
             },
           });
 
           tlMobile.to(heroFlood, { opacity: 1, duration: 0.1 }, 0);
           tlMobile.to(
-            heroFlood,
-            { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.85 },
-            0.05
+            heroMain,
+            {
+              borderColor: "transparent",
+              boxShadow: "none",
+              backgroundColor: "transparent",
+              duration: 0.14,
+            },
+            0
           );
-          if (heroSticker) {
-            tlMobile.to(heroSticker, { rotation: 150, duration: 0.9 }, 0.05);
+          tlMobile.to(
+            heroFlood,
+            { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.9 },
+            0.03
+          );
+          heroOthers.forEach((tile, i) => {
+            tlMobile.to(
+              tile,
+              {
+                x: i === 0 ? -48 : 48,
+                y: 44,
+                rotation: i === 0 ? -4 : 4,
+                opacity: 0,
+                duration: 0.72,
+              },
+              0
+            );
+          });
+          if (heroBadge) {
+            tlMobile.to(heroBadge, { y: -10, opacity: 0, duration: 0.3 }, 0);
+          }
+          if (heroFoot) {
+            tlMobile.to(heroFoot, { y: 18, opacity: 0, duration: 0.35 }, 0);
           }
           if (heroTitleWrap) {
-            tlMobile.to(heroTitleWrap, { scale: 1.02, duration: 0.9 }, 0.05);
+            tlMobile.to(
+              heroTitleWrap,
+              { scale: 0.98, y: 14, duration: 0.9 },
+              0.05
+            );
+          }
+          if (heroSticker) {
+            tlMobile.to(
+              heroSticker,
+              { rotation: 180, scale: 0.96, duration: 0.9 },
+              0.05
+            );
           }
         });
 
@@ -250,88 +305,111 @@ export default function JerinMotionLanding() {
         });
       }
 
-      // 2. DARI BRIEF KE BERES
+      // 2. DARI BRIEF KE BERES (kartu berikutnya tersembunyi sampai di-scroll)
       const stepsTrack = rootRef.current?.querySelector(".steps-track");
       const stepsLine = rootRef.current?.querySelector(".steps-line-fill");
       const stepCards = gsap.utils.toArray<HTMLElement>(".step-card");
 
       if (stepsTrack && stepsLine && stepCards.length) {
-        const tlSteps = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: stepsTrack,
-            start: "top 78%",
-            end: "bottom 65%",
-            scrub: true,
-          },
-        });
-
-        tlSteps.fromTo(
+        gsap.fromTo(
           stepsLine,
           { clipPath: "inset(0% 0% 100% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1 },
-          0
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: stepsTrack,
+              start: "top 86%",
+              end: "bottom 60%",
+              scrub: 0.35,
+            },
+          }
         );
 
-        stepCards.forEach((card, i) => {
-          tlSteps.fromTo(
+        stepCards.forEach((card) => {
+          gsap.fromTo(
             card,
-            { y: 28, scale: 0.96, opacity: 0.35 },
+            { y: 38, scale: 0.94, opacity: 0 },
             {
               y: 0,
               scale: 1,
               opacity: 1,
               ease: "power2.out",
-              duration: 0.22,
-            },
-            i * 0.2
+              scrollTrigger: {
+                trigger: card,
+                start: "top 84%",
+                end: "top 56%",
+                scrub: 0.35,
+                invalidateOnRefresh: true,
+              },
+            }
           );
         });
       }
 
-      // 3. INTIP KARYA (3x2 Peek-Inside Reveal)
+      // 3. INTIP KARYA
       const peekSec = rootRef.current?.querySelector(".peek-sec");
       const peekCenter = rootRef.current?.querySelector(".peek-center");
       const peekCards = gsap.utils.toArray<HTMLElement>(".peek-card");
 
       if (peekSec && peekCards.length) {
         mm.add("(max-width: 767px)", () => {
+          const mobileStarts = [
+            { x: -20, y: 32, r: -2, s: 0.95 },
+            { x: 20, y: 32, r: 2, s: 0.95 },
+            { x: -20, y: 36, r: -1.5, s: 0.95 },
+            { x: 20, y: 36, r: 1.5, s: 0.95 },
+            { x: 0, y: 40, r: 0, s: 0.95 },
+          ];
+
           if (peekCenter) {
             gsap.fromTo(
               peekCenter,
-              { scale: 0.96, y: 18, opacity: 0.7 },
+              { scale: 0.96, y: 18, opacity: 0.75 },
               {
                 scale: 1,
                 y: 0,
                 opacity: 1,
-                duration: 0.45,
-                ease: "power2.out",
+                ease: "none",
                 scrollTrigger: {
                   trigger: peekSec,
-                  start: "top 88%",
-                  once: true,
+                  start: "top 92%",
+                  end: "top 45%",
+                  scrub: 0.35,
+                  invalidateOnRefresh: true,
                 },
               }
             );
           }
 
-          gsap.fromTo(
-            peekCards,
-            { y: 24, scale: 0.95, opacity: 0 },
-            {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              stagger: 0.08,
-              duration: 0.5,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: peekSec,
-                start: "top 82%",
-                once: true,
+          peekCards.forEach((card, i) => {
+            const st = mobileStarts[i] || { x: 0, y: 32, r: 0, s: 0.95 };
+            gsap.fromTo(
+              card,
+              {
+                x: st.x,
+                y: st.y,
+                rotation: st.r,
+                scale: st.s,
+                opacity: 0.4,
               },
-            }
-          );
+              {
+                x: 0,
+                y: 0,
+                rotation: 0,
+                scale: 1,
+                opacity: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 95%",
+                  end: "top 58%",
+                  scrub: 0.35,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          });
         });
 
         mm.add("(min-width: 768px)", () => {
@@ -388,22 +466,53 @@ export default function JerinMotionLanding() {
         });
       }
 
-      // 4. PRICING FAN-IN (Desktop >= 900px)
+      // 4. PRICING MOTION
       const plansWrap = rootRef.current?.querySelector(".plans-wrap");
       const planCards = gsap.utils.toArray<HTMLElement>(".plan-card");
       if (plansWrap && planCards.length >= 2) {
+        mm.add("(max-width: 899px)", () => {
+          planCards.forEach((card, i) => {
+            const isPopular = card.dataset.popular === "true";
+            gsap.fromTo(
+              card,
+              {
+                y: 40,
+                scale: 0.93,
+                rotation: i % 2 === 0 ? -3 : 3,
+                opacity: 0.5,
+              },
+              {
+                y: isPopular ? -4 : 0,
+                scale: isPopular ? 1.02 : 1,
+                rotation: 0,
+                opacity: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 94%",
+                  end: "top 55%",
+                  scrub: 0.35,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          });
+        });
+
         mm.add("(min-width: 900px)", () => {
           gsap.fromTo(
             planCards,
             {
-              x: (i) => (i === 0 ? 90 : i === 2 ? -90 : 0),
-              rotation: (i) => (i === 0 ? -4 : i === 2 ? 4 : 0),
-              y: 40,
+              x: (i) => (i === 0 ? 110 : i === 2 ? -110 : 0),
+              rotation: (i) => (i === 0 ? -5 : i === 2 ? 5 : 0),
+              y: 52,
+              scale: 0.96,
             },
             {
               x: 0,
               rotation: 0,
-              y: 0,
+              y: (i) => (i === 1 ? -10 : 0),
+              scale: (i) => (i === 1 ? 1.03 : 1),
               ease: "power2.inOut",
               scrollTrigger: {
                 trigger: plansWrap,
@@ -415,9 +524,17 @@ export default function JerinMotionLanding() {
           );
         });
       }
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, rootRef);
 
-    return () => ctx.revert();
+    const handleLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", handleLoad);
+
+    return () => {
+      window.removeEventListener("load", handleLoad);
+      ctx.revert();
+    };
   }, []);
 
   const filteredServices =
@@ -561,8 +678,8 @@ export default function JerinMotionLanding() {
       </header>
 
       {/* 1. HERO BENTO -> FLOOD */}
-      <section id="top" className="hero-bento-sec relative h-[130dvh] md:h-[175dvh]">
-        <div className="sticky top-0 h-dvh w-full overflow-hidden flex p-3 sm:p-5 pt-19 sm:pt-21.5">
+      <section id="top" className="hero-bento-sec relative h-[135dvh] md:h-[175dvh]">
+        <div className="sticky top-0 h-dvh w-full overflow-hidden flex p-3 sm:p-5 pt-20 sm:pt-24">
           <div className="hero-flood absolute inset-0 bg-[#ffb951] pointer-events-none z-0 opacity-0" />
 
           <div className="relative z-10 flex-1 grid grid-cols-2 lg:grid-cols-4 grid-rows-[1.55fr_1fr] lg:grid-rows-[1.62fr_1fr] gap-2.5 sm:gap-3.5 max-w-[1600px] mx-auto w-full">
@@ -629,19 +746,19 @@ export default function JerinMotionLanding() {
 
             {/* Kartu Kuning Utama */}
             <div className="hero-main-tile col-span-2 lg:col-span-3 relative rounded-[28px] border-2 border-[#0a1317] bg-[#ffb951] p-4 sm:p-8 flex flex-col justify-between overflow-visible text-[#0a1317] retro-shadow">
-              <div className="hero-title-wrap relative z-10 max-w-2xl pr-16 sm:pr-28 space-y-2 sm:space-y-4 origin-left">
-                <span className="hero-badge inline-flex items-center gap-1.5 rounded-full border-2 border-[#0a1317] bg-white px-3 py-1 text-[10px] sm:text-xs font-extrabold uppercase">
+              <div className="hero-title-wrap relative z-10 max-w-2xl pr-14 sm:pr-28 space-y-1.5 sm:space-y-4">
+                <span className="hero-badge inline-flex items-center gap-1.5 rounded-full border-2 border-[#0a1317] bg-white px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-extrabold uppercase">
                   <Sparkles className="w-3.5 h-3.5 text-[#fe8e49]" />
                   Akademik, Data &amp; Web
                 </span>
-                <h1 className="font-display text-[clamp(2rem,5.8vw,4.7rem)] leading-[0.94] text-white [text-shadow:4px_4px_0_#0a1317] wrap-break-word">
+                <h1 className="font-display text-[clamp(1.95rem,7.8vw,4.7rem)] leading-[0.96] text-white [text-shadow:3px_3px_0_#0a1317] sm:[text-shadow:4px_4px_0_#0a1317] wrap-break-word">
                   BERES
                   <br />
                   HARI INI!
                 </h1>
               </div>
 
-              <div className="hero-main-foot relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-4">
+              <div className="hero-main-foot relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 pt-3">
                 <p className="text-xs sm:text-base font-semibold max-w-md leading-snug">
                   Pendampingan laporan PKL, makalah, skripsi, olah data SPSS,
                   hingga pembuatan website modern tanpa drama.
@@ -663,11 +780,11 @@ export default function JerinMotionLanding() {
                 </div>
               </div>
 
-              <div className="hero-sticker flex absolute right-3 top-3 sm:right-6 sm:top-6 h-14 w-14 sm:h-20 sm:w-20 rounded-full border-2 border-[#0a1317] bg-[#02614a] flex-col items-center justify-center text-center -rotate-6 shadow-[2px_2px_0_#0a1317]">
+              <div className="hero-sticker flex absolute right-3 top-3 sm:right-6 sm:top-6 h-12 w-12 sm:h-20 sm:w-20 rounded-full border-2 border-[#0a1317] bg-[#02614a] flex-col items-center justify-center text-center -rotate-6 shadow-[2px_2px_0_#0a1317]">
                 <span className="text-[8px] sm:text-[9px] font-extrabold text-white uppercase">
                   Mulai
                 </span>
-                <span className="font-display text-xs sm:text-lg text-[#ffb951] leading-none">
+                <span className="font-display text-[11px] sm:text-lg text-[#ffb951] leading-none">
                   50RB
                 </span>
               </div>
@@ -985,100 +1102,38 @@ export default function JerinMotionLanding() {
         className="peek-sec bg-[#e7e8de] text-[#0a1317] border-b-2 border-[#0a1317] px-3 sm:px-6 py-10 sm:py-16 overflow-x-clip"
       >
         <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4 items-stretch">
-          {/* Baris 1, Kolom 1: [0] */}
-          <article
-            style={{
-              backgroundColor: PORTFOLIO_ITEMS[0].bg,
-              color: PORTFOLIO_ITEMS[0].fg,
-            }}
-            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
-          >
-            <div className="space-y-2.5">
-              <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
-                {PORTFOLIO_ITEMS[0].tabLabel}
-              </span>
-              <h3 className="font-display text-lg sm:text-xl leading-snug">
-                {PORTFOLIO_ITEMS[0].title}
-              </h3>
-              <p className="text-xs opacity-85 leading-relaxed">
-                {PORTFOLIO_ITEMS[0].desc}
-              </p>
-            </div>
-            <div className="pt-4">
-              <a
-                href={PORTFOLIO_ITEMS[0].demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0a1317] bg-white px-4 py-1.5 text-xs font-extrabold text-[#0a1317] hover:-translate-y-0.5 transition"
-              >
-                Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </article>
+          {PORTFOLIO_ITEMS.slice(0, 3).map((item) => (
+            <article
+              key={item.id}
+              style={{ backgroundColor: item.bg, color: item.fg }}
+              className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
+            >
+              <div className="space-y-2.5">
+                <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
+                  {item.tabLabel}
+                </span>
+                <h3 className="font-display text-lg sm:text-xl leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs opacity-85 leading-relaxed">{item.desc}</p>
+              </div>
+              <div className="pt-4">
+                <a
+                  href={item.demoUrl}
+                  target={item.demoUrl.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    item.demoUrl.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0a1317] bg-white px-4 py-1.5 text-xs font-extrabold text-[#0a1317] hover:-translate-y-0.5 transition"
+                >
+                  Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </article>
+          ))}
 
-          {/* Baris 1, Kolom 2: [1] */}
-          <article
-            style={{
-              backgroundColor: PORTFOLIO_ITEMS[1].bg,
-              color: PORTFOLIO_ITEMS[1].fg,
-            }}
-            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
-          >
-            <div className="space-y-2.5">
-              <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
-                {PORTFOLIO_ITEMS[1].tabLabel}
-              </span>
-              <h3 className="font-display text-lg sm:text-xl leading-snug">
-                {PORTFOLIO_ITEMS[1].title}
-              </h3>
-              <p className="text-xs opacity-85 leading-relaxed">
-                {PORTFOLIO_ITEMS[1].desc}
-              </p>
-            </div>
-            <div className="pt-4">
-              <a
-                href={PORTFOLIO_ITEMS[1].demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0a1317] bg-white px-4 py-1.5 text-xs font-extrabold text-[#0a1317] hover:-translate-y-0.5 transition"
-              >
-                Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </article>
-
-          {/* Baris 1, Kolom 3: [2] */}
-          <article
-            style={{
-              backgroundColor: PORTFOLIO_ITEMS[2].bg,
-              color: PORTFOLIO_ITEMS[2].fg,
-            }}
-            className="peek-card rounded-3xl border-2 border-[#0a1317] p-5 sm:p-6 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow"
-          >
-            <div className="space-y-2.5">
-              <span className="inline-block rounded-full border border-[#0a1317] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0a1317]">
-                {PORTFOLIO_ITEMS[2].tabLabel}
-              </span>
-              <h3 className="font-display text-lg sm:text-xl leading-snug">
-                {PORTFOLIO_ITEMS[2].title}
-              </h3>
-              <p className="text-xs opacity-85 leading-relaxed">
-                {PORTFOLIO_ITEMS[2].desc}
-              </p>
-            </div>
-            <div className="pt-4">
-              <a
-                href={PORTFOLIO_ITEMS[2].demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0a1317] bg-white px-4 py-1.5 text-xs font-extrabold text-[#0a1317] hover:-translate-y-0.5 transition"
-              >
-                Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </article>
-
-          {/* Baris 2, Kolom 1: [3] */}
           <article
             style={{
               backgroundColor: PORTFOLIO_ITEMS[3].bg,
@@ -1107,7 +1162,6 @@ export default function JerinMotionLanding() {
             </div>
           </article>
 
-          {/* Baris 2, Kolom 2: Kartu Judul Tengah */}
           <div className="peek-center order-1 md:order-none rounded-3xl border-2 border-[#0a1317] bg-white p-6 sm:p-7 min-h-52.5 sm:min-h-61.25 flex flex-col justify-between retro-shadow z-10">
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border-2 border-[#0a1317] bg-[#ffb951] px-3 py-0.5 text-[10px] font-extrabold uppercase">
@@ -1145,7 +1199,6 @@ export default function JerinMotionLanding() {
             </div>
           </div>
 
-          {/* Baris 2, Kolom 3: [4] */}
           <article
             style={{
               backgroundColor: PORTFOLIO_ITEMS[4].bg,
@@ -1227,8 +1280,9 @@ export default function JerinMotionLanding() {
             {PACKAGES.map((pkg) => (
               <div
                 key={pkg.id}
+                data-popular={pkg.popular ? "true" : "false"}
                 style={{ backgroundColor: pkg.bgColor }}
-                className="plan-card rounded-3xl border-2 border-[#0a1317] p-6 sm:p-7 flex flex-col justify-between text-[#0a1317] retro-shadow"
+                className="plan-card rounded-3xl border-2 border-[#0a1317] p-6 sm:p-7 flex flex-col justify-between text-[#0a1317] retro-shadow transition-transform duration-300 hover:-translate-y-1.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -1274,42 +1328,79 @@ export default function JerinMotionLanding() {
         </div>
       </section>
 
-      {/* 7. TESTIMONI */}
-      <section className="bg-[#02614a] text-[#FAF8F3] border-b-2 border-[#0a1317] px-4 sm:px-6 py-14 sm:py-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-9">
-            <span className="inline-block rounded-full border-2 border-[#0a1317] bg-[#ffb951] px-3 py-1 text-xs font-extrabold uppercase text-[#0a1317] mb-3">
+                  {/* 7. TESTIMONI (STICKY FOLDER-TAB STACK) */}
+      <section className="bg-[#02614a] text-[#FAF8F3] border-b-2 border-[#0a1317] px-4 sm:px-6 py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl">
+          {/* Header Section */}
+          <div className="mb-10 sm:mb-12 text-center md:text-left space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0a1317] bg-[#ffb951] px-3 py-1 text-xs font-extrabold uppercase text-[#0a1317]">
+              <Layers className="w-3.5 h-3.5" />
               Kata Mereka
             </span>
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-tight">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] leading-tight">
               TESTIMONI KLIEN
             </h2>
+            <p className="text-sm sm:text-base text-[#FAF8F3]/85 max-w-xl leading-relaxed">
+              Cerita singkat dari mahasiswa dan klien yang sudah beresin tugas,
+              olah data, hingga website bareng JerinAja.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.id}
-                style={{ backgroundColor: t.bgColor }}
-                className="rounded-3xl border-2 border-[#0a1317] p-6 text-[#0a1317] retro-shadow flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block rounded-full border border-[#0a1317] bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase mb-4">
-                    {t.tag}
-                  </span>
-                  <p className="text-sm font-semibold leading-relaxed">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-[#0a1317]/15">
-                  <div className="font-display text-sm">{t.name}</div>
-                  <div className="text-xs font-medium opacity-75">{t.role}</div>
-                </div>
-              </div>
-            ))}
+          {/* Sticky Stacked Cards */}
+          <div className="relative space-y-8 sm:space-y-12 pb-6 sm:pb-10">
+            {TESTIMONIALS.map((t, idx) => {
+              const total = TESTIMONIALS.length;
+              // Stagger top offset agar tab/header kartu sebelumnya tetap terlihat rapi
+              const topOffset = 88 + idx * 52;
+
+              return (
+                <article
+                  key={t.id}
+                  style={{
+                    backgroundColor: t.bgColor,
+                    top: `${topOffset}px`,
+                    zIndex: 10 + idx,
+                  }}
+                  className="sticky rounded-3xl border-2 border-[#0a1317] text-[#0a1317] retro-shadow overflow-hidden transition-transform duration-300"
+                >
+                  {/* Header / Folder Tab Bar (selalu terlihat saat tertumpuk) */}
+                  <div className="flex items-center justify-between gap-3 px-5 sm:px-7 py-3 sm:py-3.5 border-b-2 border-[#0a1317] bg-white/45 backdrop-blur-sm">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="inline-flex items-center rounded-full border-2 border-[#0a1317] bg-white px-3 py-0.5 text-[10px] sm:text-[11px] font-extrabold uppercase shrink-0">
+                        {t.tag}
+                      </span>
+                      <span className="font-display text-xs sm:text-sm truncate opacity-90">
+                        {t.name}
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-extrabold opacity-75 shrink-0">
+                      0{idx + 1} / 0{total}
+                    </span>
+                  </div>
+
+                  {/* Isi Kartu */}
+                  <div className="p-6 sm:p-8 space-y-5 min-h-[190px] sm:min-h-[210px] flex flex-col justify-between">
+                    <p className="text-base sm:text-xl font-semibold leading-relaxed">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
+                    <div className="pt-4 border-t border-[#0a1317]/15 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="font-display text-sm sm:text-base">
+                          {t.name}
+                        </div>
+                        <div className="text-xs sm:text-sm font-medium opacity-75">
+                          {t.role}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
+
 
       {/* 8. FAQ */}
       <section
